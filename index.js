@@ -12,6 +12,7 @@
  */
 export function getCohort(student) {
   // TODO
+  return student.cohort;
 }
 
 /**
@@ -31,6 +32,10 @@ export function getCohort(student) {
  */
 export function sortStudents(studentA, studentB) {
   // TODO
+  if (studentA.name <= studentB.name) {
+    return studentA;
+  }
+  return studentB;
 }
 
 /**
@@ -48,6 +53,7 @@ export function sortStudents(studentA, studentB) {
  */
 export function makeFlag(color, icon) {
   // TODO
+  return { color, icon };
 }
 
 /**
@@ -64,6 +70,7 @@ export function makeFlag(color, icon) {
  */
 export function increment(count) {
   // TODO
+  return { value: count.value + 1 };
 }
 
 /**
@@ -107,6 +114,7 @@ export function getTaxicabDistance(from, to) {
  */
 export function getHerbivores(animals) {
   // TODO
+  return animals.filter((animal) => animal.isHerbivore === true);
 }
 
 /**
@@ -123,6 +131,9 @@ export function getHerbivores(animals) {
  */
 export function getCarnivoreNames(animals) {
   // TODO
+  return animals
+    .filter((animal) => animal.isCarnivore === true)
+    .map((animal) => animal.name);
 }
 
 /**
@@ -144,6 +155,12 @@ export function getCarnivoreNames(animals) {
  */
 export function getTotalCost(cart) {
   // TODO
+  let total = 0;
+  for (let i = 0; i < cart.length; i++) {
+    const item = cart[i];
+    total += item.quantity * item.price;
+  }
+  return total;
 }
 
 /**
@@ -164,6 +181,11 @@ export function getTotalCost(cart) {
  */
 export function zip(keys, values) {
   // TODO
+  let result = {};
+  for (let i = 0; i < keys.length; i++) {
+    result[keys[i]] = values[i];
+  }
+  return result;
 }
 
 /**
